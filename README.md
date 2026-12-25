@@ -2,7 +2,11 @@
 
 > Concept model. Nothing here has been built or certified. A qualified person must check the design before any use.
 
+![Frame from the simulation](images/overview.png)
+
 Electric parallel gripper for a robot flange. A servo motor drives a planetary gear set, whose pinion moves two opposed racks, so both jaws stay centred. A simple four-axis arm is included to demonstrate it.
+
+**[Film (MP4)](https://github.com/sergiudanstan/robotic-gripper/releases/download/film-1/robotic-gripper.mp4)**, recorded from the interactive simulation.
 
 ![Views](images/views.png)
 
