@@ -1,0 +1,20 @@
+partdown 3
+part "Robot adapter plate" {
+  material "6061-T6"
+  color "#c9ced2"
+  made by machine
+
+  param d = 63 mm in 60..80 mm "Flange diameter"
+  // Round flange, bolts to the robot
+  sketch disc_plan on xy(-12 mm) { outline = circle(d: d, center: [0, 0]) }
+  disc = extrude(disc_plan, 12 mm)
+  // Centring spigot
+  sketch pilot_plan on xy(-1 mm) { outline = circle(d: 31.4 mm, center: [0, 0]) }
+  pilot = extrude(pilot_plan, 5 mm)
+  // Square foot on the gripper
+  sketch foot_plan on xy(-16 mm) { outline = rect(84 mm, 84 mm, center: [0, 0], corner: 12 mm) }
+  foot = extrude(foot_plan, 6 mm)
+  flange_bolts = hole(foot.bottom, at: ring(center: [0, 0], d: 50 mm, count: 4, start: 45 deg), d: 6.6 mm, counterbore_d: 11 mm, counterbore_depth: 10.1 mm)
+  body_bolts = hole(foot.top, at: grid(center: [0, 0], count: [2, 2], step: [66 mm, 66 mm]), d: 4.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

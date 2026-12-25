@@ -1,0 +1,12 @@
+partdown 3
+part "Bearing, 12 x 28 x 8" {
+  material "4140 steel"
+  color "#dfe3e6"
+  bought
+
+  param bore = 12.1 mm in 12..12.1 mm "Bore"
+  // Upper pinion bearing
+  sketch ring_plan on xy(-104.9 mm) { outline = circle(d: 27.9 mm) - circle(d: bore) }
+  ring = extrude(ring_plan, 7.8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

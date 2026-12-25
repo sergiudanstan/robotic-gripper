@@ -1,0 +1,15 @@
+partdown 3
+part "Grip pad" {
+  material "Polyurethane rubber" (density: 1150 kg/m3)
+  color "#2b3035"
+  made by injection_mold
+
+  param thick = 4.4 mm in 3..4.6 mm "Pad thickness"
+  // Soft pad with grip grooves
+  sketch pad_plan on yz(0.6 mm) { outline = rect(28 mm, 46 mm, center: [0, -233 mm], corner: 3 mm) }
+  pad = extrude(pad_plan, thick)
+  // Grooves
+  sketch grooves_plan on yz(1.4 mm) { outline = rect(30 mm, 1.6 mm, center: [0, -251 mm])+rect(30 mm, 1.6 mm, center: [0, -245 mm])+rect(30 mm, 1.6 mm, center: [0, -239 mm])+rect(30 mm, 1.6 mm, center: [0, -233 mm])+rect(30 mm, 1.6 mm, center: [0, -227 mm])+rect(30 mm, 1.6 mm, center: [0, -221 mm])+rect(30 mm, 1.6 mm, center: [0, -215 mm]) }
+  grooves = cut(grooves_plan, depth: 0.9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

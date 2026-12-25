@@ -1,0 +1,19 @@
+partdown 3
+part "Base plate" {
+  material "6061-T6"
+  color "#343d46"
+  made by machine then coat
+
+  param thick = 10 mm in 8..12 mm "Plate thickness"
+  // Closes the body and carries the rail
+  sketch plate_plan on xy(-148 mm) { outline = rect(150 mm, 84 mm, center: [0, 0], corner: 12 mm) }
+  plate = extrude(plate_plan, thick)
+  // Slots for the jaw posts
+  sketch slots_plan on xy(-137 mm) { outline = slot(from: [15 mm, 18 mm], to: [60 mm, 18 mm], width: 9 mm) + slot(from: [-15 mm, -18 mm], to: [-60 mm, -18 mm], width: 9 mm) }
+  slots = cut(slots_plan, depth: 12 mm)
+  // Lower pinion bearing
+  sketch tail_bore_plan on xy(-137 mm) { outline = circle(d: 8.2 mm, center: [0, 0]) }
+  tail_bore = cut(tail_bore_plan, depth: 12 mm)
+  screws = hole(plate.bottom, at: grid(center: [0, 0], count: [2, 2], step: [134 mm, 68 mm]), d: 4.5 mm, counterbore_d: 8 mm, counterbore_depth: 4.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

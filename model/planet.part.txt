@@ -1,0 +1,13 @@
+partdown 3
+part "Planet gear, 18 teeth" {
+  material "4140 steel"
+  color "#9aa4ab"
+  made by machine then heat_treat
+
+  param face = 9 mm in 8..10 mm "Tooth width"
+  // Three of these share the load
+  sketch teeth_plan on xy(-92.5 mm) { outline = gear(18, module: 1 mm, backlash: 0.08 mm) - circle(d: 5.1 mm) }
+  teeth = extrude(teeth_plan, face)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

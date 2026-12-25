@@ -1,0 +1,17 @@
+partdown 3
+part "Servo motor with encoder and brake" {
+  material "Cast iron" (density: 4500 kg/m3)
+  // rough: estimated, the real part is hollow or bought
+  mass 0.42 kg
+  color "#4b555e"
+  bought
+
+  param d = 60 mm in 56..61 mm "Motor diameter"
+  // Motor body
+  sketch stator_plan on xy(-78 mm) { outline = circle(d: d, center: [0, 0]) }
+  stator = extrude(stator_plan, 50 mm)
+  // Encoder
+  sketch encoder_plan on xy(-29 mm) { outline = circle(d: 44 mm, center: [0, 0]) }
+  encoder = extrude(encoder_plan, 11 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

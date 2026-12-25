@@ -1,0 +1,31 @@
+partdown 3
+part "Planet carrier and pinion" {
+  material "4140 steel"
+  color "#dfe3e6"
+  made by machine then heat_treat
+
+  param face = 15 mm in 12..16 mm "Pinion width"
+  // Carrier plate
+  sketch plate_plan on xy(-97 mm) { outline = circle(d: 40 mm, center: [0, 0]) }
+  plate = extrude(plate_plan, 3.2 mm)
+  // Planet pins
+  sketch pins_plan on xy(-94.5 mm) { outline = repeat(circle(d: 4.9 mm), at: [[15 mm, 0], [-7.5 mm, 12.99 mm], [-7.5 mm, -12.99 mm]]) }
+  pins = extrude(pins_plan, 11 mm)
+  // Bearing journal
+  sketch journal_plan on xy(-105 mm) { outline = circle(d: 12 mm, center: [0, 0]) }
+  journal = extrude(journal_plan, 9 mm)
+  // Drives both racks
+  sketch teeth_plan on xy(-123 mm) { outline = gear(16, module: 1.5 mm, backlash: 0.1 mm) }
+  pinion = extrude(teeth_plan, face)
+  // Neck
+  sketch neck_plan on xy(-108.5 mm) { outline = circle(d: 12 mm, center: [0, 0]) }
+  neck = extrude(neck_plan, 4 mm)
+  // Lower journal
+  sketch tail_plan on xy(-145 mm) { outline = circle(d: 8 mm, center: [0, 0]) }
+  tail = extrude(tail_plan, 23 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_0 = place(origin: [15 mm, 0, 0], z: [0, 0, 1], x: [-0.984808, 0.173648, 0])
+  frame pin_1 = place(origin: [-7.5 mm, 12.99 mm, 0], z: [0, 0, 1], x: [0.984808, 0.173648, 0])
+  frame pin_2 = place(origin: [-7.5 mm, -12.99 mm, 0], z: [0, 0, 1], x: [-0.866025, -0.5, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Ring gear, 48 teeth" {
+  material "4140 steel"
+  color "#7d8890"
+  made by machine then heat_treat
+
+  param od = 57.8 mm in 56..57.8 mm "Outer diameter"
+  // Fixed in the body
+  sketch teeth_plan on xy(-93.5 mm) { outline = circle(d: od) - gear(48, module: 1 mm, inside: true, turn: 3.75 deg, backlash: 0.08 mm) }
+  teeth = extrude(teeth_plan, 11 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

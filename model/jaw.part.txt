@@ -1,0 +1,23 @@
+partdown 3
+part "Rack and jaw carriage" {
+  material "4140 steel"
+  color "#9aa4ab"
+  made by machine then heat_treat
+
+  param length = 36 mm in 34..40 mm "Carriage length"
+  // Rack driven by the pinion
+  sketch rack_plan on xy(-122 mm) { outline = polygon([[-66.237 mm, 26 mm], [-66.237 mm, 13.95 mm], [-65.237 mm, 13.95 mm], [-64.137 mm, 10.55 mm], [-63.097 mm, 10.55 mm], [-61.997 mm, 13.95 mm], [-60.525 mm, 13.95 mm], [-59.425 mm, 10.55 mm], [-58.385 mm, 10.55 mm], [-57.285 mm, 13.95 mm], [-55.812 mm, 13.95 mm], [-54.712 mm, 10.55 mm], [-53.672 mm, 10.55 mm], [-52.572 mm, 13.95 mm], [-51.1 mm, 13.95 mm], [-50 mm, 10.55 mm], [-48.96 mm, 10.55 mm], [-47.86 mm, 13.95 mm], [-46.388 mm, 13.95 mm], [-45.288 mm, 10.55 mm], [-44.248 mm, 10.55 mm], [-43.148 mm, 13.95 mm], [-41.675 mm, 13.95 mm], [-40.575 mm, 10.55 mm], [-39.535 mm, 10.55 mm], [-38.435 mm, 13.95 mm], [-36.963 mm, 13.95 mm], [-35.863 mm, 10.55 mm], [-34.823 mm, 10.55 mm], [-33.723 mm, 13.95 mm], [-32.251 mm, 13.95 mm], [-31.151 mm, 10.55 mm], [-30.111 mm, 10.55 mm], [-29.011 mm, 13.95 mm], [-27.538 mm, 13.95 mm], [-26.438 mm, 10.55 mm], [-25.398 mm, 10.55 mm], [-24.298 mm, 13.95 mm], [-22.826 mm, 13.95 mm], [-21.726 mm, 10.55 mm], [-20.686 mm, 10.55 mm], [-19.586 mm, 13.95 mm], [-18.113 mm, 13.95 mm], [-17.013 mm, 10.55 mm], [-15.973 mm, 10.55 mm], [-14.873 mm, 13.95 mm], [-13.401 mm, 13.95 mm], [-12.301 mm, 10.55 mm], [-11.261 mm, 10.55 mm], [-10.161 mm, 13.95 mm], [-8.689 mm, 13.95 mm], [-7.589 mm, 10.55 mm], [-6.549 mm, 10.55 mm], [-5.449 mm, 13.95 mm], [-3.976 mm, 13.95 mm], [-2.876 mm, 10.55 mm], [-1.836 mm, 10.55 mm], [-0.736 mm, 13.95 mm], [0.736 mm, 13.95 mm], [1.836 mm, 10.55 mm], [2.876 mm, 10.55 mm], [3.976 mm, 13.95 mm], [5.449 mm, 13.95 mm], [6.549 mm, 10.55 mm], [7.589 mm, 10.55 mm], [8.689 mm, 13.95 mm], [10.161 mm, 13.95 mm], [11.261 mm, 10.55 mm], [12.301 mm, 10.55 mm], [13.401 mm, 13.95 mm], [14.873 mm, 13.95 mm], [15.973 mm, 10.55 mm], [17.013 mm, 10.55 mm], [18.113 mm, 13.95 mm], [19.586 mm, 13.95 mm], [20.686 mm, 10.55 mm], [21.726 mm, 10.55 mm], [22.826 mm, 13.95 mm], [24.298 mm, 13.95 mm], [25.398 mm, 10.55 mm], [26.438 mm, 10.55 mm], [27.538 mm, 13.95 mm], [29.011 mm, 13.95 mm], [30.111 mm, 10.55 mm], [31.151 mm, 10.55 mm], [32.251 mm, 13.95 mm], [33.251 mm, 13.95 mm], [33.251 mm, 26 mm]]) }
+  rack = extrude(rack_plan, 13 mm)
+  // Post through the slot
+  sketch post_plan on xy(-154 mm) { outline = rect(11 mm, 8 mm, center: [20 mm, 18 mm], corner: 2 mm) }
+  post = extrude(post_plan, 33 mm)
+  // Carriage on the linear rail
+  sketch carriage_plan on xy(-174 mm) { outline = rect(length, 46 mm, center: [20 mm, 0], corner: 3 mm) }
+  carriage = extrude(carriage_plan, 21.2 mm)
+  // Runs on the rail
+  sketch rail_slot_plan on yz(45 mm) { outline = polygon([[-10.2 mm, -164.2 mm], [10.2 mm, -164.2 mm], [10.2 mm, -160 mm], [7.7 mm, -158 mm], [7.7 mm, -156 mm], [10.2 mm, -154 mm], [10.2 mm, -152 mm], [-10.2 mm, -152 mm], [-10.2 mm, -154 mm], [-7.7 mm, -156 mm], [-7.7 mm, -158 mm], [-10.2 mm, -160 mm]]) }
+  rail_slot = cut(rail_slot_plan, depth: 60 mm)
+  finger_taps = hole(carriage.bottom, at: [[12 mm, -15 mm], [28 mm, -15 mm], [12 mm, 15 mm], [28 mm, 15 mm]], thread: "M4", depth: 7 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame along = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

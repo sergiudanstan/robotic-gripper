@@ -1,0 +1,19 @@
+partdown 3
+part "Upper arm" {
+  material "6061-T6"
+  // rough: estimated, the real part is hollow or bought
+  mass 5.2 kg
+  color "#eceeed"
+  made by cast then machine then coat
+
+  param height = 62 mm in 56..70 mm "Arm height"
+  // Upper arm
+  sketch arm_plan on xy(110 mm) { outline = slot(from: [0, 480 mm], to: [153.404 mm, 222.188 mm], width: 150 mm, end_width: 116 mm) }
+  arm = extrude(arm_plan, height)
+  // Joint cover
+  sketch cap_plan on xy(171 mm) { outline = circle(d: 120 mm, center: [0, 480 mm]) }
+  cap = extrude(cap_plan, 16 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame j1 = place(origin: [0, 480 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame j2 = place(origin: [153.404 mm, 222.188 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Finger" {
+  material "6061-T6"
+  color "#ee7a2f"
+  made by machine then coat
+
+  param reach = 74 mm in 60..90 mm "Finger length"
+  param thick = 11 mm in 9..13 mm "Finger thickness"
+  // Bolts to the carriage
+  sketch mount_plan on xy(-184 mm) { outline = rect(36 mm, 46 mm, center: [20 mm, 0], corner: 4 mm) }
+  mount = extrude(mount_plan, 10 mm)
+  // Tapered blade
+  sketch blade_plan on xz(-15 mm) { outline = polygon([[5 mm, -183 mm], [5 mm, -184 mm - reach], [5 mm + thick * 0.75, -184 mm - reach], [5 mm + thick, -210 mm], [34 mm, -190 mm], [34 mm, -183 mm]], corner: [0, 1 mm, 3 mm, 8 mm, 4 mm, 0]) }
+  blade = extrude(blade_plan, 30 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

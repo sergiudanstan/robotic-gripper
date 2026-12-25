@@ -1,0 +1,595 @@
+{
+ "title": "Try it",
+ "about": "Stacks two parts, then sets an egg on top",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "result": "simulated",
+ "place": "factory",
+ "design": {
+  "fixed": true,
+  "flexible": [
+   "planet",
+   "sun",
+   "carrier",
+   "ring_gear",
+   "screw_base",
+   "screw_flange",
+   "bearing_top"
+  ],
+  "standIns": {
+   "pad": [
+    {
+     "box": [
+      "4.4 mm",
+      "28 mm",
+      "46 mm"
+     ],
+     "at": [
+      "2.8 mm",
+      "0 mm",
+      "-233 mm"
+     ]
+    }
+   ],
+   "finger": [],
+   "jaw": []
+  }
+ },
+ "materials": {
+  "Eggshell": {
+   "like": "ceramic",
+   "friction": 0.6,
+   "bounce": 0.05
+  }
+ },
+ "joints": {
+  "shoulder": {
+   "friction": "3 N·m",
+   "sound": "motor"
+  },
+  "elbow": {
+   "friction": "2 N·m",
+   "sound": "motor"
+  },
+  "lift": {
+   "friction": "160 N",
+   "sound": "motor"
+  },
+  "wrist": {
+   "friction": "0.5 N·m",
+   "sound": "motor"
+  },
+  "grip": {
+   "friction": "3 N",
+   "sound": "motor"
+  }
+ },
+ "floor": {
+  "z": "-440 mm"
+ },
+ "camera": {
+  "from": [
+   "28 deg",
+   "15 deg"
+  ],
+  "at": [
+   "10 mm",
+   "120 mm",
+   "-170 mm"
+  ],
+  "span": "1350 mm"
+ },
+ "scaleProp": false,
+ "props": {
+  "block": {
+   "at": [
+    "-190 mm",
+    "40 mm",
+    "-440 mm"
+   ],
+   "material": "6061-T6",
+   "mass": "170 g",
+   "shapes": [
+    {
+     "box": [
+      "40 mm",
+      "40 mm",
+      "40 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "20 mm"
+     ],
+     "round": "1.5 mm",
+     "color": "#c9ced2"
+    },
+    {
+     "cylinder": [
+      "18 mm",
+      "0.6 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "40.2 mm"
+     ],
+     "color": "#59646e",
+     "ghost": true
+    }
+   ]
+  },
+  "cup": {
+   "at": [
+    "-95 mm",
+    "-60 mm",
+    "-440 mm"
+   ],
+   "material": "6061-T6",
+   "mass": "90 g",
+   "shapes": [
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       "22 mm",
+       0
+      ],
+      [
+       "22 mm",
+       "40 mm"
+      ]
+     ],
+     "wall": "4 mm",
+     "color": "#2f7f8a"
+    }
+   ]
+  },
+  "stand": {
+   "at": [
+    "185 mm",
+    "20 mm",
+    "-440 mm"
+   ],
+   "material": "6061-T6",
+   "fixed": true,
+   "shapes": [
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       "22 mm",
+       0
+      ],
+      [
+       "22 mm",
+       "40 mm"
+      ]
+     ],
+     "wall": "4 mm",
+     "color": "#59646e"
+    }
+   ]
+  },
+  "egg": {
+   "at": [
+    "185 mm",
+    "20 mm",
+    "-382.5 mm"
+   ],
+   "material": "Eggshell",
+   "mass": "60 g",
+   "shapes": [
+    {
+     "ball": [
+      "44 mm",
+      "44 mm",
+      "57 mm"
+     ],
+     "color": "#e9cda8"
+    }
+   ]
+  },
+  "tray": {
+   "at": [
+    "-140 mm",
+    "-10 mm",
+    "-439.6 mm"
+   ],
+   "fixed": true,
+   "shapes": [
+    {
+     "box": [
+      "230 mm",
+      "230 mm",
+      "0.8 mm"
+     ],
+     "round": "0.3 mm",
+     "color": "#39434c",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "electronics": {
+  "sensors": {},
+  "loop": {
+   "hold": "g > 1"
+  },
+  "outputs": [
+   {
+    "motor": "grip",
+    "to": "28 mm - 1 mm * g",
+    "speed": "70 mm/s",
+    "most": "70 N - 62 N * soft"
+   },
+   {
+    "change": "light_ring",
+    "color": "#38c6b4",
+    "glow": 0.6
+   },
+   {
+    "change": "light_ring",
+    "when": "hold",
+    "color": "#ffb020",
+    "glow": 0.9
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "title": "Stack and handle",
+   "duration": "18.3 s",
+   "expect": [
+    "block on floor",
+    "cup on block",
+    "egg on cup"
+   ],
+   "inputs": [],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "2.2 s",
+     "camera": {
+      "from": [
+       "16 deg",
+       "13 deg"
+      ],
+      "at": [
+       "-20 mm",
+       "0 mm",
+       "-250 mm"
+      ],
+      "span": "980 mm"
+     },
+     "button": "Pick and place",
+     "restarts": true
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.05 s",
+     "set": "soft",
+     "to": 0
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.95 s",
+     "drive": "shoulder",
+     "to": "-23.230 deg",
+     "most": "400 N·m"
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.95 s",
+     "drive": "elbow",
+     "to": "-0.272 deg",
+     "most": "250 N·m"
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.95 s",
+     "drive": "wrist",
+     "to": "23.502 deg",
+     "most": "60 N·m"
+    },
+    {
+     "t": "1.25 s",
+     "for": "0.6 s",
+     "drive": "lift",
+     "to": "-176 mm",
+     "most": "1500 N"
+    },
+    {
+     "t": "1.9 s",
+     "for": "0.35 s",
+     "set": "g",
+     "to": 12
+    },
+    {
+     "t": "2.45 s",
+     "for": "0.6 s",
+     "drive": "lift",
+     "to": "0 mm",
+     "most": "1500 N"
+    },
+    {
+     "t": "3.0 s",
+     "for": "1.0 s",
+     "drive": "shoulder",
+     "to": "-14.380 deg",
+     "most": "400 N·m"
+    },
+    {
+     "t": "3.0 s",
+     "for": "1.0 s",
+     "drive": "elbow",
+     "to": "35.167 deg",
+     "most": "250 N·m"
+    },
+    {
+     "t": "3.0 s",
+     "for": "1.0 s",
+     "drive": "wrist",
+     "to": "69.214 deg",
+     "most": "60 N·m"
+    },
+    {
+     "t": "4.0 s",
+     "for": "0.7 s",
+     "drive": "lift",
+     "to": "-175 mm",
+     "most": "1500 N"
+    },
+    {
+     "t": "4.8 s",
+     "for": "0.25 s",
+     "set": "g",
+     "to": 0
+    },
+    {
+     "t": "5.15 s",
+     "for": "0.5 s",
+     "drive": "lift",
+     "to": "0 mm",
+     "most": "1500 N"
+    },
+    {
+     "t": "5.7 s",
+     "for": "0.05 s",
+     "set": "soft",
+     "to": 0
+    },
+    {
+     "t": "5.7 s",
+     "for": "0.95 s",
+     "drive": "shoulder",
+     "to": "-25.704 deg",
+     "most": "400 N·m"
+    },
+    {
+     "t": "5.7 s",
+     "for": "0.95 s",
+     "drive": "elbow",
+     "to": "33.604 deg",
+     "most": "250 N·m"
+    },
+    {
+     "t": "5.7 s",
+     "for": "0.95 s",
+     "drive": "wrist",
+     "to": "-7.901 deg",
+     "most": "60 N·m"
+    },
+    {
+     "t": "6.65 s",
+     "for": "0.6 s",
+     "drive": "lift",
+     "to": "-176 mm",
+     "most": "1500 N"
+    },
+    {
+     "t": "7.3 s",
+     "for": "0.35 s",
+     "set": "g",
+     "to": 12
+    },
+    {
+     "t": "7.85 s",
+     "for": "0.6 s",
+     "drive": "lift",
+     "to": "0 mm",
+     "most": "1500 N"
+    },
+    {
+     "t": "8.4 s",
+     "for": "1.0 s",
+     "drive": "shoulder",
+     "to": "-14.380 deg",
+     "most": "400 N·m"
+    },
+    {
+     "t": "8.4 s",
+     "for": "1.0 s",
+     "drive": "elbow",
+     "to": "35.167 deg",
+     "most": "250 N·m"
+    },
+    {
+     "t": "8.4 s",
+     "for": "1.0 s",
+     "drive": "wrist",
+     "to": "69.214 deg",
+     "most": "60 N·m"
+    },
+    {
+     "t": "9.4 s",
+     "for": "0.7 s",
+     "drive": "lift",
+     "to": "-135 mm",
+     "most": "1500 N"
+    },
+    {
+     "t": "10.2 s",
+     "for": "0.25 s",
+     "set": "g",
+     "to": 0
+    },
+    {
+     "t": "10.55 s",
+     "for": "0.5 s",
+     "drive": "lift",
+     "to": "0 mm",
+     "most": "1500 N"
+    },
+    {
+     "t": "11.1 s",
+     "for": "2.5 s",
+     "camera": {
+      "from": [
+       "-14 deg",
+       "11 deg"
+      ],
+      "at": [
+       "80 mm",
+       "-20 mm",
+       "-230 mm"
+      ],
+      "span": "900 mm"
+     }
+    },
+    {
+     "t": "11.1 s",
+     "for": "0.05 s",
+     "set": "soft",
+     "to": 1
+    },
+    {
+     "t": "11.1 s",
+     "for": "0.95 s",
+     "drive": "shoulder",
+     "to": "19.048 deg",
+     "most": "400 N·m"
+    },
+    {
+     "t": "11.1 s",
+     "for": "0.95 s",
+     "drive": "elbow",
+     "to": "6.165 deg",
+     "most": "250 N·m"
+    },
+    {
+     "t": "11.1 s",
+     "for": "0.95 s",
+     "drive": "wrist",
+     "to": "-25.213 deg",
+     "most": "60 N·m"
+    },
+    {
+     "t": "12.05 s",
+     "for": "0.6 s",
+     "drive": "lift",
+     "to": "-141 mm",
+     "most": "1500 N"
+    },
+    {
+     "t": "12.7 s",
+     "for": "0.35 s",
+     "set": "g",
+     "to": 12
+    },
+    {
+     "t": "13.25 s",
+     "for": "0.6 s",
+     "drive": "lift",
+     "to": "0 mm",
+     "most": "1500 N"
+    },
+    {
+     "t": "13.8 s",
+     "for": "1.0 s",
+     "drive": "shoulder",
+     "to": "-14.380 deg",
+     "most": "400 N·m"
+    },
+    {
+     "t": "13.8 s",
+     "for": "1.0 s",
+     "drive": "elbow",
+     "to": "35.167 deg",
+     "most": "250 N·m"
+    },
+    {
+     "t": "13.8 s",
+     "for": "1.0 s",
+     "drive": "wrist",
+     "to": "-20.786 deg",
+     "most": "60 N·m"
+    },
+    {
+     "t": "14.8 s",
+     "for": "0.7 s",
+     "drive": "lift",
+     "to": "-100.5 mm",
+     "most": "1500 N"
+    },
+    {
+     "t": "15.6 s",
+     "for": "0.25 s",
+     "set": "g",
+     "to": 0
+    },
+    {
+     "t": "15.95 s",
+     "for": "0.5 s",
+     "drive": "lift",
+     "to": "0 mm",
+     "most": "1500 N"
+    },
+    {
+     "t": "16.5 s",
+     "for": "1.1 s",
+     "drive": "shoulder",
+     "to": "9.085 deg",
+     "most": "400 N·m"
+    },
+    {
+     "t": "16.5 s",
+     "for": "1.1 s",
+     "drive": "elbow",
+     "to": "-19.844 deg",
+     "most": "250 N·m"
+    },
+    {
+     "t": "16.5 s",
+     "for": "1.1 s",
+     "drive": "wrist",
+     "to": "10.759 deg",
+     "most": "60 N·m"
+    },
+    {
+     "t": "16.5 s",
+     "for": "2.0 s",
+     "camera": {
+      "from": [
+       "24 deg",
+       "14 deg"
+      ],
+      "at": [
+       "10 mm",
+       "60 mm",
+       "-210 mm"
+      ],
+      "span": "1150 mm"
+     }
+    }
+   ]
+  }
+ ]
+}

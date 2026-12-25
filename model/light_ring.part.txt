@@ -1,0 +1,12 @@
+partdown 3
+part "Status light ring" {
+  material "Polycarbonate" (density: 1200 kg/m3)
+  color "#38c6b4"
+  made by injection_mold
+
+  param t = 4 mm in 3..5 mm "Ring height"
+  // Shows open, holding or fault
+  sketch ring_plan on xy(-97.95 mm) { outline = rect(86.4 mm, 86.4 mm, corner: 13.2 mm) - rect(84.2 mm, 84.2 mm, corner: 12.1 mm) }
+  ring = extrude(ring_plan, t)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

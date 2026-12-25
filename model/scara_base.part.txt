@@ -1,0 +1,25 @@
+partdown 3
+part "Robot base" {
+  material "6061-T6"
+  // rough: estimated, the real part is hollow or bought
+  mass 14 kg
+  color "#eceeed"
+  made by cast then machine then coat
+
+  param d = 150 mm in 140..160 mm "Column diameter"
+  // Foot, bolts to the bench
+  sketch foot_plan on xy(-440 mm) { outline = rect(230 mm, 210 mm, center: [0, 480 mm], corner: 20 mm) }
+  foot = extrude(foot_plan, 24 mm)
+  // Column
+  sketch column_plan on xy(-420 mm) { outline = circle(d: d, center: [0, 480 mm]) }
+  column = extrude(column_plan, 528 mm)
+  // Connector box
+  sketch back_plan on xy(-420 mm) { outline = rect(110 mm, 120 mm, center: [0, 550 mm], corner: 14 mm) }
+  back = extrude(back_plan, 230 mm)
+  // Joint cover band
+  sketch band_plan on xy(60 mm) { outline = circle(d: 156 mm, center: [0, 480 mm]) }
+  band = extrude(band_plan, 10 mm)
+  feet_bolts = hole(foot.top, at: [[-95 mm, 395 mm], [95 mm, 395 mm], [-95 mm, 565 mm], [95 mm, 565 mm]], d: 11 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame j1 = place(origin: [0, 480 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Robot tool flange" {
+  material "4140 steel"
+  color "#6d7880"
+  made by machine
+
+  param d = 63 mm in 60..70 mm "Flange diameter"
+  // Flange
+  sketch plate_plan on xy(0.05 mm) { outline = circle(d: d, center: [0, 0]) - circle(d: 31.6 mm, center: [0, 0]) }
+  plate = extrude(plate_plan, 10 mm)
+  // Hub
+  sketch hub_plan on xy(5 mm) { outline = circle(d: 48 mm, center: [0, 0]) }
+  hub = extrude(hub_plan, 15 mm)
+  taps = hole(plate.bottom, at: ring(center: [0, 0], d: 50 mm, count: 4, start: 45 deg), thread: "M6", depth: 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame q = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

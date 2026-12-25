@@ -1,0 +1,22 @@
+partdown 3
+part "Forearm" {
+  material "6061-T6"
+  // rough: estimated, the real part is hollow or bought
+  mass 4.6 kg
+  color "#eceeed"
+  made by cast then machine then coat
+
+  param height = 48 mm in 44..50 mm "Arm height"
+  // Forearm
+  sketch arm_plan on xy(60 mm) { outline = slot(from: [153.404 mm, 222.188 mm], to: [0, 0], width: 116 mm, end_width: 96 mm) }
+  arm = extrude(arm_plan, height)
+  // Quill drive and brake housing
+  sketch cover_plan on xy(106 mm) { outline = circle(d: 94 mm, center: [0, 0]) }
+  cover = extrude(cover_plan, 120 mm)
+  // Quill bore
+  sketch bore_plan on xy(230 mm) { outline = circle(d: 32.4 mm, center: [0, 0]) }
+  bore = cut(bore_plan, depth: 180 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame j2 = place(origin: [153.404 mm, 222.188 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame q = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

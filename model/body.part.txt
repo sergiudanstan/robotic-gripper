@@ -1,0 +1,48 @@
+partdown 3
+part "Gripper body" {
+  material "6061-T6"
+  color "#eceeed"
+  made by machine then coat
+
+  param length = 150 mm in 144..160 mm "Body length"
+  param width = 84 mm in 80..90 mm "Body width"
+  // Motor and gearbox housing
+  sketch can_plan on xy(-100 mm) { outline = rect(width, width, corner: 12 mm) }
+  can = extrude(can_plan, 84 mm)
+  // Rack housing
+  sketch gearcase_plan on xy(-138 mm) { outline = rect(length, width, corner: 12 mm) }
+  gearcase = extrude(gearcase_plan, 40 mm)
+  // Motor bore
+  sketch motor_bore_plan on xy(-15 mm) { outline = circle(d: 62 mm, center: [0, 0]) }
+  motor_bore = cut(motor_bore_plan, depth: 67 mm)
+  // Planetary gear bore
+  sketch ring_bore_plan on xy(-80 mm) { outline = circle(d: 58 mm, center: [0, 0]) }
+  ring_bore = cut(ring_bore_plan, depth: 18 mm)
+  // Room for the racks
+  sketch rack_room_plan on xy(-104 mm) { outline = rect(138 mm, 62 mm, center: [0, 0], corner: 6 mm) }
+  rack_room = cut(rack_room_plan, depth: 35 mm)
+  // Pinion bearing seat
+  sketch bearing_seat_plan on xy(-96 mm) { outline = circle(d: 28 mm, center: [0, 0]) }
+  bearing_seat = cut(bearing_seat_plan, depth: 9 mm)
+  // Cooling grooves
+  sketch fins_front_plan on xz(42 mm) { outline = rect(60 mm, 3.2 mm, center: [0, -88 mm], corner: 1.5 mm)+rect(60 mm, 3.2 mm, center: [0, -80 mm], corner: 1.5 mm)+rect(60 mm, 3.2 mm, center: [0, -72 mm], corner: 1.5 mm)+rect(60 mm, 3.2 mm, center: [0, -64 mm], corner: 1.5 mm)+rect(60 mm, 3.2 mm, center: [0, -56 mm], corner: 1.5 mm)+rect(60 mm, 3.2 mm, center: [0, -48 mm], corner: 1.5 mm)+rect(60 mm, 3.2 mm, center: [0, -40 mm], corner: 1.5 mm)+rect(60 mm, 3.2 mm, center: [0, -32 mm], corner: 1.5 mm) }
+  fins_front = cut(fins_front_plan, depth: 4 mm)
+  // Cooling grooves
+  sketch fins_back_plan on xz(-38 mm) { outline = rect(60 mm, 3.2 mm, center: [0, -88 mm], corner: 1.5 mm)+rect(60 mm, 3.2 mm, center: [0, -80 mm], corner: 1.5 mm)+rect(60 mm, 3.2 mm, center: [0, -72 mm], corner: 1.5 mm)+rect(60 mm, 3.2 mm, center: [0, -64 mm], corner: 1.5 mm)+rect(60 mm, 3.2 mm, center: [0, -56 mm], corner: 1.5 mm)+rect(60 mm, 3.2 mm, center: [0, -48 mm], corner: 1.5 mm)+rect(60 mm, 3.2 mm, center: [0, -40 mm], corner: 1.5 mm)+rect(60 mm, 3.2 mm, center: [0, -32 mm], corner: 1.5 mm) }
+  fins_back = cut(fins_back_plan, depth: 4 mm)
+  // Inspection window
+  sketch window_plan on xz(43 mm) { outline = rect(104 mm, 20 mm, center: [0, -119 mm], corner: 6 mm) }
+  window = cut(window_plan, depth: 16 mm)
+  // Seat for the window pane
+  sketch window_step_plan on xz(42.5 mm) { outline = rect(114 mm, 28 mm, center: [0, -119 mm], corner: 8 mm) }
+  window_step = cut(window_step_plan, depth: 3.5 mm)
+  // Connector hole
+  sketch cable_plan on yz(43 mm) { outline = circle(d: 15 mm, center: [0, -40 mm]) }
+  cable = cut(cable_plan, depth: 14 mm)
+  top_taps = hole(can.top, at: grid(center: [0, 0], count: [2, 2], step: [66 mm, 66 mm]), thread: "M4", depth: 12 mm)
+  bottom_taps = hole(gearcase.bottom, at: grid(center: [0, 0], count: [2, 2], step: [134 mm, 68 mm]), thread: "M4", depth: 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame jr = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame jl = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
+}

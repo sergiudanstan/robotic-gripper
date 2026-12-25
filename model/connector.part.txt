@@ -1,0 +1,18 @@
+partdown 3
+part "M12 connector" {
+  material "360 brass"
+  color "#dfe3e6"
+  bought
+
+  param d = 14.6 mm in 14..15 mm "Thread diameter"
+  // Threaded stem
+  sketch stem_plan on yz(33 mm) { outline = circle(d: d, center: [0, -40 mm]) }
+  stem = extrude(stem_plan, 25 mm)
+  // Nut
+  sketch flange_plan on yz(42 mm) { outline = move(ngon(6, across: 18 mm), by: [0, -40 mm]) }
+  flange = extrude(flange_plan, 5 mm)
+  // Socket
+  sketch socket_plan on yz(58.5 mm) { outline = circle(d: 9 mm, center: [0, -40 mm]) }
+  socket = cut(socket_plan, depth: 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Window" {
+  material "Polycarbonate" (density: 1200 kg/m3)
+  color "#a9d3dc"
+  made by laser
+
+  param t = 3 mm in 2..3 mm "Pane thickness"
+  // Clear pane over the racks
+  sketch pane_plan on xz(39.2 mm) { outline = rect(113.4 mm, 27.4 mm, center: [0, -119 mm], corner: 7.7 mm) }
+  pane = extrude(pane_plan, t)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

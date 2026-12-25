@@ -1,0 +1,16 @@
+partdown 3
+part "Ball screw spline" {
+  material "4140 steel"
+  color "#dfe3e6"
+  bought
+
+  param d = 32 mm in 28..32 mm "Shaft diameter"
+  // Lifts and turns the gripper
+  sketch shaft_plan on xy(20 mm) { outline = circle(d: d, center: [0, 0]) }
+  shaft = extrude(shaft_plan, 400 mm)
+  // End stop
+  sketch stop_plan on xy(412 mm) { outline = circle(d: 42 mm, center: [0, 0]) }
+  stop = extrude(stop_plan, 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame q = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Screw M4 x 12, base plate" {
+  material "304 stainless"
+  color "#dfe3e6"
+  bought
+
+  param length = 12 mm in 8..18 mm "Screw length"
+  // Shank
+  sketch shank_plan on xy { outline = circle(d: 3.2 mm, center: [0, 0]) }
+  shank = extrude(shank_plan, length)
+  // Socket head
+  sketch head_plan on xy(-4 mm) { outline = circle(d: 7 mm, center: [0, 0]) }
+  head = extrude(head_plan, 4.05 mm)
+  // Hex socket
+  sketch socket_plan on xy(-2 mm) { outline = ngon(6, across: 3 mm) }
+  socket = cut(socket_plan, depth: 2.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

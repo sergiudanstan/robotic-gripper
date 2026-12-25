@@ -1,0 +1,13 @@
+partdown 3
+part "Linear rail, 20 mm" {
+  material "4140 steel"
+  color "#dfe3e6"
+  bought
+
+  param length = 150 mm in 140..150 mm "Rail length"
+  // Hardened rail
+  sketch rail_plan on yz(-75 mm) { outline = polygon([[-10 mm, -164 mm], [10 mm, -164 mm], [10 mm, -160 mm], [7.5 mm, -158 mm], [7.5 mm, -156 mm], [10 mm, -154 mm], [10 mm, -148 mm], [-10 mm, -148 mm], [-10 mm, -154 mm], [-7.5 mm, -156 mm], [-7.5 mm, -158 mm], [-10 mm, -160 mm]]) }
+  rail = extrude(rail_plan, length)
+  bolts = hole(rail.bottom, at: row(from: [-60 mm, 0], to: [60 mm, 0], count: 5), d: 3.4 mm, counterbore_d: 6 mm, counterbore_depth: 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

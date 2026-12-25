@@ -1,0 +1,16 @@
+partdown 3
+part "Sun gear, 12 teeth" {
+  material "4140 steel"
+  color "#c9a24a"
+  made by machine then heat_treat
+
+  param face = 10 mm in 8..11 mm "Tooth width"
+  // Pressed on the motor shaft
+  sketch teeth_plan on xy(-93 mm) { outline = gear(12, module: 1 mm, backlash: 0.08 mm) }
+  teeth = extrude(teeth_plan, face)
+  // Shaft
+  sketch shaft_plan on xy(-84 mm) { outline = circle(d: 8 mm, center: [0, 0]) }
+  shaft = extrude(shaft_plan, 5.9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
